@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Console — OneClickBookings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/agent.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="/">OneClickBookings</a>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Marketing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#console">Agent Console</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="py-4 bg-light">
+  <div class="container">
+    <h2>Agent Console</h2>
+    <p class="text-muted">Manage bookings, accept/decline requests and reconcile payments.</p>
+  </div>
+</header>
+
+<main class="container py-4" id="console">
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label class="form-label">API Base URL</label>
+      <input id="apiBase" class="form-control" placeholder="http://localhost:8080/api" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Agent ID</label>
+      <input id="agentId" class="form-control" placeholder="Enter agent id (e.g. 1)" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Agent Token (or generate)</label>
+      <input id="agentToken" class="form-control" placeholder="Paste agent token here" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button id="loadBtn" class="btn btn-primary w-100">Load Bookings</button>
+    </div>
+  </div>
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Razorpay Key (test)</label>
+      <input id="razorKey" class="form-control" placeholder="rzp_test_... (optional)" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Admin Key (optional)</label>
+      <input id="adminKey" class="form-control" placeholder="X-Admin-Key to generate token" />
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button id="genTokenBtn" class="btn btn-outline-secondary w-100">Generate Token</button>
+    </div>
+  </div>
+
+  <div id="alerts"></div>
+
+  <div class="table-responsive">
+    <table class="table table-striped" id="bookingsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Start</th>
+          <th>Service</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-4">
+    <button id="refreshBtn" class="btn btn-outline-secondary">Refresh</button>
+  </div>
+</main>
+
+<footer class="py-4 bg-dark text-white mt-5">
+  <div class="container text-center">
+    <small>© 2025 OneClickBookings — Agent Console Demo</small>
+  </div>
+</footer>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="assets/agent.js"></script>
+</body>
+</html>

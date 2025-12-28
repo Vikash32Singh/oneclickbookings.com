@@ -1,0 +1,5 @@
+/* Simple styles for the Agent Console */
+body { background: #f8f9fa; }
+#bookingsTable td { vertical-align: middle; }
+.alert { max-width: 900px; margin: 0 auto; }
+header h2 { margin-bottom: 0.25rem; }

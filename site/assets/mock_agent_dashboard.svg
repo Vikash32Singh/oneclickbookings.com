@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><svg width="1000" height="600" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1000" height="600" fill="#f5f7fb"/>
+  <rect x="20" y="20" width="960" height="60" rx="6" fill="#3f51b5" />
+  <text x="40" y="58" fill="#fff" font-size="22" font-family="Arial">OneClickBookings — Agent Dashboard (Mockup)</text>
+
+  <rect x="20" y="100" width="300" height="460" rx="6" fill="#fff" stroke="#e0e0e0" />
+  <text x="40" y="130" fill="#333" font-size="16" font-family="Arial">Filters</text>
+
+  <rect x="340" y="100" width="640" height="120" rx="6" fill="#fff" stroke="#e0e0e0" />
+  <text x="360" y="130" fill="#333" font-size="16" font-family="Arial">Booking #2345 — ONSITE — PENDING</text>
+  <text x="360" y="155" fill="#666" font-size="14" font-family="Arial">Customer: John Doe  •  28 Dec 2025 10:00 - 11:00  •  Address: ABC Street</text>
+  <text x="360" y="180" fill="#000" font-size="18" font-family="Arial"><tspan font-weight="bold">₹ 350</tspan>  <tspan font-size="14" fill="#666">  •  Payment: Not paid</tspan></text>
+  <rect x="740" y="140" width="110" height="36" rx="6" fill="#4caf50" />
+  <text x="766" y="164" fill="#fff" font-size="14" font-family="Arial">Accept</text>
+  <rect x="860" y="140" width="110" height="36" rx="6" fill="#f44336" />
+  <text x="895" y="164" fill="#fff" font-size="14" font-family="Arial">Decline</text>
+
+  <rect x="340" y="240" width="640" height="120" rx="6" fill="#fff" stroke="#e0e0e0" />
+  <text x="360" y="270" fill="#333" font-size="16" font-family="Arial">Booking #2344 — OFFSITE — ACCEPTED</text>
+  <text x="360" y="295" fill="#666" font-size="14" font-family="Arial">Customer: Jane Roe  •  27 Dec 2025 09:00 - 10:00  •  Address: XYZ Street</text>
+  <text x="360" y="320" fill="#000" font-size="18" font-family="Arial"><tspan font-weight="bold">₹ 280</tspan>  <tspan font-size="14" fill="#2e7d32">  •  Payment: Offline</tspan></text>
+  <rect x="740" y="280" width="110" height="36" rx="6" fill="#1976d2" />
+  <text x="758" y="304" fill="#fff" font-size="14" font-family="Arial">Mark Paid</text>
+
+  <text x="40" y="580" fill="#999" font-size="12" font-family="Arial">This is a mockup placeholder image (SVG). Use the real app for live data.</text>
+</svg>

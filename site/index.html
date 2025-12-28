@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OneClickBookings — On-demand Salon Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="/">OneClickBookings</a>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#demo">Demo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#architecture">Architecture</a></li>
+        <li class="nav-item"><a class="nav-link" href="../docs/HLD.md">Docs</a></li>
+        <li class="nav-item"><a class="nav-link" href="agent.html">Agent Console</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero text-center py-5">
+  <div class="container">
+    <h1 class="display-5">OneClickBookings</h1>
+    <p class="lead">A Java-based on-demand salon booking platform with online & offline payments, agent management, responsive web & PWA.</p>
+    <p>
+      <a class="btn btn-lg btn-success me-2" href="https://github.com/your-org-or-user/OneClickBookings" target="_blank">View on GitHub</a>
+      <a class="btn btn-lg btn-outline-light" href="#features">Learn more</a>
+    </p>
+  </div>
+</header>
+
+<section id="features" class="py-5 bg-light">
+  <div class="container">
+    <h2>Key Features</h2>
+    <div class="row mt-3">
+      <div class="col-md-4">
+        <h5>Booking & Availability</h5>
+        <p>Customers can view agent calendars and book slots (onsite/offsite) with distance-based pricing.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Agent Dashboard</h5>
+        <p>Agents can accept/decline bookings, change prices, update location, and mark offline payments. The <strong>Agent Console</strong> (linked from the site) uses a simple token-based auth — generate tokens via the backend endpoint <code>POST /api/agents/{agentId}/token</code> (requires the admin key set as <code>AGENT_ADMIN_KEY</code> in the backend or <code>agent.admin-key</code> property).</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Payments</h5>
+        <p>Integrated with Razorpay for online payments and supports offline payment reconciliation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="py-5">
+  <div class="container">
+    <h2>Demo Screens</h2>
+    <div class="row mt-3">
+      <div class="col-md-6 mb-3">
+        <img src="assets/mock_agent_dashboard.svg" class="img-fluid shadow-sm" alt="Agent dashboard mockup" />
+      </div>
+      <div class="col-md-6 mb-3">
+        <img src="assets/payment_flow.svg" class="img-fluid shadow-sm" alt="Payment flow" />
+      </div>
+    </div>
+    <p class="text-muted">(Live demo: Run the backend and frontend locally or deploy; follow README for instructions.)</p>
+  </div>
+</section>
+
+<section id="architecture" class="py-5 bg-light">
+  <div class="container">
+    <h2>Architecture</h2>
+    <p>Backend: Spring Boot + PostgreSQL, Frontend: React PWA with Material UI, Payments: Razorpay.</p>
+    <a class="btn btn-outline-primary mt-2" href="../docs/HLD.md">Read HLD & LLD</a>
+  </div>
+</section>
+
+<footer class="py-4 bg-dark text-white">
+  <div class="container text-center">
+    <small>© 2025 OneClickBookings — Demo project</small>
+  </div>
+</footer>
+
+</body>
+</html>
