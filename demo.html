@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OneClickBookings —  Demo</title>
+  <style>
+    :root{--accent:#6c63ff;--muted:#6b7280;--success:#10b981;--danger:#ef4444;--card:#fff;--radius:12px;--shadow:0 8px 24px rgba(15,23,42,0.06);font-family:Inter,system-ui,Arial,Helvetica,sans-serif}
+    html,body{height:100%;margin:0;background:#f7f8fb;color:#0f172a}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f46e5);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav.topnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    nav.topnav a{padding:8px 12px;border-radius:8px;text-decoration:none;background:#fff;border:1px solid transparent;color:#374151}
+    .layout{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .input,select{padding:8px;border-radius:8px;border:1px solid #e6e9f8;width:100%;box-sizing:border-box}
+    .row{display:flex;gap:8px;align-items:center}
+    .btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid #e6e9f8}
+    .incoming-list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+    .incoming-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:#fff;border:1px solid #eef2ff}
+    .slot{display:inline-block;padding:6px 8px;border-radius:8px;border:1px solid #eef2ff;margin:4px;cursor:pointer}
+    .slot.booked{background:#fff1f2;color:var(--danger);border-color:#fee2e2}
+    @media(max-width:980px){ .layout{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <header>
+      <div class="logo">OCB</div>
+      <div>
+        <h1>OneClickBookings —  Demo </h1>
+        <div style="color:var(--muted)">All actions run for demo purposes only.</div>
+      </div>
+    </header>
+
+    <nav class="topnav" aria-label="Demo navigation">
+      <a href="#booking">Booking</a>
+      <a href="#agent">Agent</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#records">Records</a>
+    </nav>
+
+    <div class="layout">
+      <div>
+        <section id="booking" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Booking Simulator</h2>
+            <div style="color:var(--muted)">Client-side demo</div>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <input id="ocb_name" class="input" placeholder="Customer name" />
+            <select id="ocb_service" class="input" style="width:220px">
+              <option>Haircut — ₹400</option>
+              <option>Blow-dry — ₹350</option>
+              <option>Facial — ₹700</option>
+              <option>Manicure — ₹300</option>
+            </select>
+          </div>
+
+          <div style="margin-top:8px" class="row">
+            <input id="ocb_phone" class="input" placeholder="Phone (optional)" />
+            <input id="ocb_distance" class="input" placeholder="Distance km" />
+          </div>
+
+          <div style="margin-top:8px" class="row">
+            <input id="ocb_date" class="input" type="date" />
+            <select id="ocb_slot" class="input" style="width:220px">
+              <option>09:00</option><option>10:00</option><option>11:00</option><option>14:00</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <button id="ocb_create" class="btn btn-primary">Create Booking</button>
+            <button id="ocb_create_paid" class="btn btn-ghost">Create & Mark Paid</button>
+            <button id="ocb_reset" class="btn" style="margin-left:auto;background:var(--danger);color:#fff">Reset Demo</button>
+          </div>
+
+          <h3 style="margin-top:14px">Pending Bookings</h3>
+          <ul id="ocb_booking_list" class="incoming-list" aria-live="polite"></ul>
+        </section>
+
+        <section id="calendar" class="card" style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Calendar & Slots</h2>
+            <div style="color:var(--muted)">Create availability</div>
+          </div>
+
+          <div style="margin-top:12px" class="row">
+            <input id="ocb_slot_date" type="date" class="input" />
+            <input id="ocb_slot_time" class="input" placeholder="Time e.g., 10:30" />
+            <button id="ocb_add_slot" class="btn btn-primary small">Add Slot</button>
+            <button id="ocb_clear_slots" class="btn btn-ghost small">Clear Slots</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Slots</strong>
+            <div id="ocb_slots_container" style="margin-top:8px;min-height:40px"></div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Bookings on date</strong>
+            <table style="width:100%;border-collapse:collapse;margin-top:8px">
+              <thead><tr><th>Time</th><th>Customer</th><th>Service</th><th>Status</th></tr></thead>
+              <tbody id="ocb_date_bookings"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section id="agent" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Agent Console</h2>
+            <div style="color:var(--muted)">Manage bookings</div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label style="display:flex;align-items:center;gap:8px">
+              <input id="ocb_agent_available" type="checkbox" checked /> <strong>Available</strong>
+            </label>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Service Zone</strong>
+            <div style="margin-top:8px" class="row">
+              <input id="ocb_zone_radius" class="input" placeholder="Radius km" />
+              <input id="ocb_zone_fee" class="input" placeholder="Travel fee ₹" />
+            </div>
+            <div style="margin-top:8px" class="row">
+              <button id="ocb_save_zone" class="btn btn-primary small">Save</button>
+              <button id="ocb_reset_zone" class="btn btn-ghost small">Reset</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Incoming Requests</strong>
+            <ul id="ocb_agent_incoming" class="incoming-list" aria-live="polite"></ul>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Quick Actions</strong>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="ocb_accept_all" class="btn small">Accept All</button>
+              <button id="ocb_decline_all" class="btn small">Decline All</button>
+              <button id="ocb_mark_all_paid" class="btn small">Mark All Paid</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="records" class="card" style="margin-top:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2>Service Records</h2>
+            <div style="color:var(--muted)">All bookings saved</div>
+          </div>
+
+          <table style="width:100%;border-collapse:collapse;margin-top:12px">
+            <thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Status</th><th>Paid</th></tr></thead>
+            <tbody id="ocb_records_body"></tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    'use strict';
+    console.log('OCB demo initializing');
+
+    const STORAGE = 'ocb_demo_state_v3';
+    const uid = ()=> 'ocb_' + Math.random().toString(36).slice(2,9);
+    const today = ()=> new Date().toISOString().slice(0,10);
+    const PRICES = { "Haircut":400, "Blow-dry":350, "Facial":700, "Manicure":300 };
+
+    function load(){ try{ const r = localStorage.getItem(STORAGE); return r ? JSON.parse(r) : {bookings:[], slots:{}, agent:{available:true, zone:{radius:8,fee:120}}, activity:[]}; }catch(e){ console.error('load error', e); return {bookings:[], slots:{}, agent:{available:true, zone:{radius:8,fee:120}}, activity:[]}; } }
+    function save(s){ localStorage.setItem(STORAGE, JSON.stringify(s)); }
+
+    let state = load();
+
+    // refs
+    const refs = {
+      bookingList: document.getElementById('ocb_booking_list'),
+      agentIncoming: document.getElementById('ocb_agent_incoming'),
+      recordsBody: document.getElementById('ocb_records_body'),
+      slotsContainer: document.getElementById('ocb_slots_container'),
+      dateBookings: document.getElementById('ocb_date_bookings'),
+      slotDate: document.getElementById('ocb_slot_date'),
+      slotTime: document.getElementById('ocb_slot_time'),
+      createBtn: document.getElementById('ocb_create'),
+      createPaidBtn: document.getElementById('ocb_create_paid'),
+      resetBtn: document.getElementById('ocb_reset'),
+      addSlotBtn: document.getElementById('ocb_add_slot'),
+      clearSlotsBtn: document.getElementById('ocb_clear_slots'),
+      acceptAllBtn: document.getElementById('ocb_accept_all'),
+      declineAllBtn: document.getElementById('ocb_decline_all'),
+      markAllPaidBtn: document.getElementById('ocb_mark_all_paid'),
+      agentAvailable: document.getElementById('ocb_agent_available'),
+      zoneRadius: document.getElementById('ocb_zone_radius'),
+      zoneFee: document.getElementById('ocb_zone_fee'),
+      saveZoneBtn: document.getElementById('ocb_save_zone'),
+      resetZoneBtn: document.getElementById('ocb_reset_zone'),
+      name: document.getElementById('ocb_name'),
+      phone: document.getElementById('ocb_phone'),
+      distance: document.getElementById('ocb_distance'),
+      service: document.getElementById('ocb_service'),
+      dateInput: document.getElementById('ocb_date'),
+      slotSelect: document.getElementById('ocb_slot'),
+    };
+
+    // init defaults
+    if(refs.slotDate) refs.slotDate.value = refs.slotDate.value || today();
+    if(refs.dateInput) refs.dateInput.value = refs.dateInput.value || today();
+    if(refs.zoneRadius) refs.zoneRadius.value = state.agent.zone.radius;
+    if(refs.zoneFee) refs.zoneFee.value = state.agent.zone.fee;
+    if(refs.agentAvailable) refs.agentAvailable.checked = state.agent.available;
+
+    // render helpers
+    function escape(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function renderBookings(){
+      refs.bookingList.innerHTML = '';
+      const pending = state.bookings.filter(b=>b.status==='pending');
+      if(!pending.length){ refs.bookingList.innerHTML = '<div style="color:var(--muted)">No pending bookings</div>'; return; }
+      pending.forEach(b=>{
+        const li = document.createElement('li'); li.className='incoming-item';
+        li.innerHTML = `<div><div style="font-weight:700">${escape(b.service)} — ${escape(b.customer)}</div><div style="color:var(--muted);font-size:13px">${b.date} · ${b.slot} · ${b.distance||0} km</div></div>
+          <div style="display:flex;gap:8px;align-items:center"><div style="text-align:right;margin-right:8px"><div style="font-weight:700">₹ ${b.total}</div><div style="color:var(--muted);font-size:12px">${b.paid?'Paid':'Unpaid'}</div></div>
+          <button data-id="${b.id}" class="accept" style="background:var(--success);color:#fff;padding:8px;border-radius:8px;border:0;cursor:pointer">Accept</button>
+          <button data-id="${b.id}" class="decline" style="background:var(--danger);color:#fff;padding:8px;border-radius:8px;border:0;cursor:pointer">Decline</button></div>`;
+        refs.bookingList.appendChild(li);
+      });
+      Array.from(refs.bookingList.querySelectorAll('.accept')).forEach(btn=>btn.addEventListener('click', ()=> accept(btn.dataset.id)));
+      Array.from(refs.bookingList.querySelectorAll('.decline')).forEach(btn=>btn.addEventListener('click', ()=> decline(btn.dataset.id)));
+      renderAgentIncoming(); updateStats();
+    }
+
+    function renderAgentIncoming(){
+      refs.agentIncoming.innerHTML = '';
+      const incoming = state.bookings.filter(b=>b.status==='pending');
+      if(!incoming.length){ refs.agentIncoming.innerHTML = '<div style="color:var(--muted)">No incoming requests</div>'; return; }
+      incoming.forEach(b=>{
+        const li = document.createElement('li'); li.className='incoming-item';
+        li.innerHTML = `<div><div style="font-weight:700">${escape(b.service)}</div><div style="color:var(--muted);font-size:13px">${b.date} · ${b.slot}</div></div>
+          <div style="display:flex;gap:8px"><button data-id="${b.id}" class="accept-small" style="background:var(--success);color:#fff;padding:8px;border-radius:8px;border:0;cursor:pointer">Accept</button>
+          <button data-id="${b.id}" class="decline-small" style="background:var(--danger);color:#fff;padding:8px;border-radius:8px;border:0;cursor:pointer">Decline</button></div>`;
+        refs.agentIncoming.appendChild(li);
+      });
+      Array.from(refs.agentIncoming.querySelectorAll('.accept-small')).forEach(btn=>btn.addEventListener('click', ()=> accept(btn.dataset.id)));
+      Array.from(refs.agentIncoming.querySelectorAll('.decline-small')).forEach(btn=>btn.addEventListener('click', ()=> decline(btn.dataset.id)));
+    }
+
+    function renderRecords(){
+      refs.recordsBody.innerHTML = '';
+      if(!state.bookings.length){ refs.recordsBody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);padding:8px">No records yet</td></tr>'; return; }
+      state.bookings.slice().reverse().forEach(b=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td style="padding:8px;border-bottom:1px solid #eef2ff">${b.date}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${b.slot}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${escape(b.customer)}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${escape(b.service)}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${b.status}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${b.paid?'Yes':'No'}</td>`;
+        refs.recordsBody.appendChild(tr);
+      });
+    }
+
+    function renderSlots(){
+      const date = refs.slotDate.value || today();
+      const slots = state.slots[date] || [];
+      refs.slotsContainer.innerHTML = '';
+      if(!slots.length){ refs.slotsContainer.innerHTML = '<div style="color:var(--muted)">No slots for this date</div>'; return; }
+      slots.forEach(s=>{
+        const booked = state.bookings.some(b=>b.date===date && b.slot===s && b.status!=='declined');
+        const span = document.createElement('span'); span.className='slot'; span.textContent = s;
+        if(booked) span.classList.add('booked');
+        refs.slotsContainer.appendChild(span);
+      });
+    }
+
+    function renderDateBookings(){
+      const date = refs.slotDate.value || today();
+      const rows = state.bookings.filter(b=>b.date===date && b.status!=='declined');
+      refs.dateBookings.innerHTML = '';
+      if(!rows.length){ refs.dateBookings.innerHTML = '<tr><td colspan="4" style="color:var(--muted);padding:8px">No bookings for this date</td></tr>'; return; }
+      rows.forEach(r=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td style="padding:8px;border-bottom:1px solid #eef2ff">${r.slot}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${escape(r.customer)}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${escape(r.service)}</td>
+                        <td style="padding:8px;border-bottom:1px solid #eef2ff">${r.status}${r.paid?' · Paid':''}</td>`;
+        refs.dateBookings.appendChild(tr);
+      });
+    }
+
+    function updateStats(){
+      const earnings = state.bookings.filter(b=>b.paid && b.status==='completed').reduce((s,b)=>s+(b.total||0),0);
+      const completed = state.bookings.filter(b=>b.status==='completed').length;
+      const pending = state.bookings.filter(b=>b.status==='pending').length;
+      const statE = document.getElementById('stat-earnings');
+      const statC = document.getElementById('stat-completed');
+      const statP = document.getElementById('stat-pending');
+      if(statE) statE.textContent = earnings;
+      if(statC) statC.textContent = completed;
+      if(statP) statP.textContent = pending;
+    }
+
+    // actions
+    function create({customer, phone, service, date, slot, distance=0, paid=false}){
+      const base = PRICES[service.split(' — ')[0]] || 0;
+      const travel = distance ? Math.round(distance * 10) : 0;
+      const total = base + travel;
+      const b = { id: uid(), customer, phone, service, date, slot, distance, total, paid, status:'pending', createdAt: new Date().toISOString() };
+      state.bookings.push(b);
+      state.activity.push(`Created ${service} for ${customer} on ${date} ${slot}`);
+      save(state); renderAll();
+      return b;
+    }
+
+    function accept(id){
+      const b = state.bookings.find(x=>x.id===id); if(!b) return;
+      b.status = 'accepted'; state.activity.push(`Accepted ${b.service} for ${b.customer}`); save(state); renderAll();
+      setTimeout(()=> complete(id), 1000);
+    }
+    function decline(id){ const b = state.bookings.find(x=>x.id===id); if(!b) return; b.status='declined'; state.activity.push(`Declined ${b.service} for ${b.customer}`); save(state); renderAll(); }
+    function complete(id){ const b = state.bookings.find(x=>x.id===id); if(!b) return; if(b.status==='accepted'){ b.status='completed'; state.activity.push(`Completed ${b.service} for ${b.customer}`); save(state); renderAll(); } }
+    function markPaidAll(){ state.bookings.forEach(b=>b.paid=true); state.activity.push('Marked all paid'); save(state); renderAll(); }
+
+    function addSlot(date, time){ if(!date||!time) return; state.slots[date]=state.slots[date]||[]; if(!state.slots[date].includes(time)) state.slots[date].push(time); state.activity.push(`Added slot ${date} ${time}`); save(state); renderAll(); }
+    function clearSlots(date){ if(state.slots[date]){ delete state.slots[date]; state.activity.push(`Cleared slots for ${date}`); save(state); renderAll(); } }
+
+    // wire UI
+    if(refs.createBtn) refs.createBtn.addEventListener('click', ()=> {
+      const c = refs.name.value.trim()||'Guest'; const p = refs.phone.value.trim(); const s = refs.service.value; const d = refs.dateInput.value||today(); const sl = refs.slotSelect.value; const dist = Number(refs.distance.value)||0;
+      create({customer:c, phone:p, service:s, date:d, slot:sl, distance:dist, paid:false});
+      refs.name.value=''; refs.phone.value=''; refs.distance.value='';
+    });
+
+    if(refs.createPaidBtn) refs.createPaidBtn.addEventListener('click', ()=> {
+      const c = refs.name.value.trim()||'Guest'; const p = refs.phone.value.trim(); const s = refs.service.value; const d = refs.dateInput.value||today(); const sl = refs.slotSelect.value; const dist = Number(refs.distance.value)||0;
+      const b = create({customer:c, phone:p, service:s, date:d, slot:sl, distance:dist, paid:true});
+      accept(b.id);
+      refs.name.value=''; refs.phone.value=''; refs.distance.value='';
+    });
+
+    if(refs.resetBtn) refs.resetBtn.addEventListener('click', ()=> {
+      if(confirm('Reset demo data?')){ state = {bookings:[], slots:{}, agent:{available:true, zone:{radius:8,fee:120}}, activity:[]}; save(state); refs.zoneRadius.value=state.agent.zone.radius; refs.zoneFee.value=state.agent.zone.fee; refs.agentAvailable.checked=state.agent.available; renderAll(); }
+    });
+
+    if(refs.addSlotBtn) refs.addSlotBtn.addEventListener('click', ()=> {
+      const d = refs.slotDate.value||today(); const t = refs.slotTime.value.trim(); if(!t){ alert('Enter time like 10:30'); return; } addSlot(d,t); refs.slotTime.value='';
+    });
+    if(refs.clearSlotsBtn) refs.clearSlotsBtn.addEventListener('click', ()=> { const d = refs.slotDate.value||today(); if(confirm('Clear slots for '+d+'?')) clearSlots(d); });
+    if(refs.slotDate) refs.slotDate.addEventListener('change', ()=>{ renderSlots(); renderDateBookings(); });
+
+    if(refs.acceptAllBtn) refs.acceptAllBtn.addEventListener('click', ()=> state.bookings.filter(b=>b.status==='pending').forEach(b=>accept(b.id)));
+    if(refs.declineAllBtn) refs.declineAllBtn.addEventListener('click', ()=> state.bookings.filter(b=>b.status==='pending').forEach(b=>decline(b.id)));
+    if(refs.markAllPaidBtn) refs.markAllPaidBtn.addEventListener('click', markPaidAll);
+
+    if(refs.agentAvailable) refs.agentAvailable.addEventListener('change', (e)=> { state.agent.available = e.target.checked; state.activity.push('Agent availability: '+(state.agent.available?'Available':'Unavailable')); save(state); renderAll(); });
+
+    if(refs.saveZoneBtn) refs.saveZoneBtn.addEventListener('click', ()=> { const r = Number(refs.zoneRadius.value)||state.agent.zone.radius; const f = Number(refs.zoneFee.value)||state.agent.zone.fee; state.agent.zone={radius:r,fee:f}; state.activity.push(`Zone updated ${r}km fee ₹${f}`); save(state); alert('Zone saved'); renderAll(); });
+    if(refs.resetZoneBtn) refs.resetZoneBtn.addEventListener('click', ()=> { state.agent.zone={radius:8,fee:120}; refs.zoneRadius.value=8; refs.zoneFee.value=120; state.activity.push('Zone reset'); save(state); renderAll(); });
+
+    // seed if empty
+    if(!state.bookings.length && !Object.keys(state.slots).length){ create({customer:'Asha',phone:'98765',service:'Haircut — ₹400',date:today(),slot:'10:00',distance:3,paid:false}); create({customer:'Ravi',phone:'98111',service:'Facial — ₹700',date:today(),slot:'14:00',distance:6,paid:false}); addSlot(today(),'09:00'); addSlot(today(),'10:00'); addSlot(today(),'14:00'); }
+
+    function renderAll(){ renderBookings(); renderSlots(); renderDateBookings(); renderRecords(); updateStats(); }
+    renderAll();
+
+    // expose debug
+    window.ocbDemo = { state, save, create, accept, decline, addSlot, clearSlots };
+
+    // smooth anchors
+    document.querySelectorAll('nav.topnav a').forEach(a=>a.addEventListener('click', e=>{ e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth', block:'start'}); }));
+
+    console.log('OCB demo ready');
+  })();
+  </script>
+</body>
+</html>
